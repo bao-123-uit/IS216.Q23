@@ -1,0 +1,18 @@
+# Node/Frontend
+node_modules/
+.next/
+out/
+*.log
+
+# Java/Backend
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE/OS variables
+.vscode/
+.idea/
+.DS_Store
+.sixth/
+
+# Khác
+.env

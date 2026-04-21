@@ -1,0 +1,70 @@
+# application.yml - Cấu hình chung
+spring:
+  application:
+    name: goatweddings-backend
+  profiles:
+    active: dev
+
+---
+# application-dev.yml
+spring:
+  config:
+    activate:
+      on-profile: dev
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/goatweddings
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  
+  security:
+    user:
+      name: admin
+      password: admin
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:your-256-bit-secret-key-here-must-be-at-least-32-characters}
+  expiration: 86400000      # 24 hours in milliseconds
+  refresh-expiration: 604800000  # 7 days
+
+# Server
+server:
+  port: 8080
+
+# Logging
+logging:
+  level:
+    com.goatweddings: DEBUG
+    org.springframework.security: DEBUG
+
+# PayOS Payment Gateway
+payos:
+  client-id: ${PAYOS_CLIENT_ID:ffade998-c3de-4915-b884-65b9519e9fa0}
+  api-key: ${PAYOS_API_KEY:c658f5ab-f89b-43a3-b35a-434508c98368}
+  checksum-key: ${PAYOS_CHECKSUM_KEY:ab84a776059ed7d5d99a3af44bb5524a309dcc5a2946cee1a20d526ee2d653d4}
+  return-url: ${PAYOS_RETURN_URL:https://goatweddings-production.up.railway.app}
+  cancel-url: ${PAYOS_CANCEL_URL:https://goatweddings-production.up.railway.app}
+
+# GoatAI - Groq API (free tier, llama3)
+groq:
+  api:
+    key: ${GROQ_API_KEY:}
+  model: ${GROQ_MODEL:llama-3.3-70b-versatile}
+
+# Springdoc OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /api/swagger-ui.html
